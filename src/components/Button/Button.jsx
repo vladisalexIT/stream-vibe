@@ -26,11 +26,14 @@ const Button = (props) => {
 
   const isLink = href !== undefined
 
-  const safeHref = isLink && href.startsWith('/') ? getBaseUrl(href) : href
+  let finalHref = href
+  if (isLink && href.startsWith('/') && !href.startsWith('//')) {
+    finalHref = getBaseUrl(href)
+  }
 
 
   const Component = isLink ? 'a' : 'button'
-  const linkProps = { href: safeHref, target }
+  const linkProps = { href: finalHref, target }
   const buttonProps = { type }
   const specificProps = isLink ? linkProps : buttonProps
   const title = isLabelHidden ? label : undefined
