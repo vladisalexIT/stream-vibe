@@ -2,6 +2,7 @@ import './CategoryCard.scss'
 import { Image } from 'minista'
 import Icon from '@/components/Icon'
 import Badge from '@/components/Badge'
+import { getBaseUrl } from '@/utils/getBaseUrl'
 
 const CategoryCard = (props) => {
   const {
@@ -10,8 +11,10 @@ const CategoryCard = (props) => {
     badge,
   } = props
 
+  const finalHref = getBaseUrl('/movies')
+
   return (
-    <a className="category-card" href="/movies">
+    <a className="category-card" href={finalHref}>
       <div className="category-card__images">
         {images.map((imgSrc, index) => (
           <Image
