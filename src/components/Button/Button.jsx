@@ -30,7 +30,7 @@ const Button = (props) => {
 
 
   const Component = isLink ? 'a' : 'button'
-  const linkProps = { href, target }
+  const linkProps = { href: safeHref, target }
   const buttonProps = { type }
   const specificProps = isLink ? linkProps : buttonProps
   const title = isLabelHidden ? label : undefined
