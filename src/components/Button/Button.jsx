@@ -1,6 +1,7 @@
 import './Button.scss'
 import classNames from 'classnames'
 import Icon from '@/components/Icon'
+import { getBaseUrl } from '@/utils/getBaseUrl'
 
 const Button = (props) => {
   const {
@@ -24,6 +25,10 @@ const Button = (props) => {
   } = props
 
   const isLink = href !== undefined
+
+  const safeHref = isLink && href.startsWith('/') ? getBaseUrl(href) : href
+
+
   const Component = isLink ? 'a' : 'button'
   const linkProps = { href, target }
   const buttonProps = { type }

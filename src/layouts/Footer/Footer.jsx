@@ -1,5 +1,6 @@
 import Socials from '@/components/Socials'
 import './Footer.scss'
+import { getBaseUrl } from '@/utils/getBaseUrl'
 
 const Footer = () => {
     const menuItems = [
@@ -49,12 +50,12 @@ const Footer = () => {
                 <nav className="footer__menu">
                     {menuItems.map(({ title, links, socialLinks }, index) => (
                         <div className="footer__menu-column" key={index}>
-                            <a href="/" className="footer__menu-title h6">{title}</a>
+                            <a href={getBaseUrl()} className="footer__menu-title h6">{title}</a>
                             {links?.length > 0 && (
                                 <ul className="footer__menu-list">
                                     {links.map((link, index) => (
                                         <li className="footer__menu-item" key={index}>
-                                            <a href="/" className="footer__menu-link">
+                                            <a href={getBaseUrl()} className="footer__menu-link">
                                                 {link}
                                             </a>
                                         </li>
@@ -73,7 +74,7 @@ const Footer = () => {
                     </p>
                     <div className="footer__extra-links">
                         {extraLinks.map((link, index) => (
-                            <a href="/" className="footer__extra-link" key={index}>
+                            <a href={getBaseUrl()} className="footer__extra-link" key={index}>
                                 {link}
                             </a>
                         ))}

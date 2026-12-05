@@ -1,9 +1,43 @@
 import { defineConfig } from 'minista'
 import path from 'path'
 
+const BASE_URL = '/stream-vibe/'
+
+const fixGithubPagesLinks = () => ({
+  name: 'fix-github-pages-links',
+  transformIndexHtml(html) {
+    const scriptPatch = `
+      <script>
+        (function() {
+          const base = '${BASE_URL}';
+
+          if (base === '/') return;
+
+          document.addEventListener('click', function(e) {
+            const link = e.target.closest('a');
+            if (!link) return;
+
+            const href = link.getAttribute('href');
+            if (!href) return;
+
+            if (href.startsWith('http') || href.startsWith('tel:') || href.startsWith('mailto:') || href.startsWith('#')) return;
+
+            if (href.startsWith('/') && !href.startsWith(base)) {
+              e.preventDefault();
+              const newHref = base + href.replace(/^\\//, '');
+              window.location.href = newHref;
+            }
+          });
+        })();
+      </script>
+    `;
+    return html.replace('</head>', scriptPatch + '</head>');
+  }
+})
+
 export default defineConfig({
   root: '',
-  base: '/stream-vibe/',
+  base: BASE_URL,
   public: 'public',
   out: 'dist',
   assets: {
@@ -138,5 +172,7 @@ export default defineConfig({
       indent_size: 2,
     },
   },
-  vite: {},
+  vite: {
+    plugins: [fixGithubPagesLinks()]
+  },
 })
