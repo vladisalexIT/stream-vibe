@@ -2,6 +2,7 @@ import './MovieCard.scss'
 import { Image } from 'minista'
 import Badge from '@/components/Badge'
 import RatingView from '@/components/RatingView'
+import { getBaseUrl } from '@/utils/getBaseUrl'
 
 const MovieCard = (props) => {
   const {
@@ -15,10 +16,15 @@ const MovieCard = (props) => {
     href = '/movie',
   } = props
 
+  let finalHref = href
+  if (href.startsWith('/') && !href.startsWith('//')) {
+    finalHref = getBaseUrl(href)
+  }
+
   return (
     <a
       className="movie-card"
-      href={href}
+      href={finalHref}
       title={title}
     >
       <h3 className="visually-hidden">{title}</h3>
